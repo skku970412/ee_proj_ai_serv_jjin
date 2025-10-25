@@ -7,9 +7,11 @@
 
 ## 우선 작업
 
-1. `scripts/run_baseline.sh`: vLLM 기본 설정으로 혼합 워크로드 실행
-2. `scripts/run_kite.sh`: KITE 패치 버전 실행, 이중 상주 예산/양자화 플래그 지원
-3. `scripts/collect_metrics.py`: NVML, vLLM 로그, Prometheus exporter를 수집해 CSV/Parquet으로 정리
-4. `traces/pareto_mix.json`: 길이 혼합 트레이스 샘플
+1. `scripts/run_vllm_baseline.sh`: vLLM 기본 설정
+2. `scripts/run_vllm_lmcache.sh`: LMCache 오프로딩 활성화
+3. `scripts/run_vllm_kite.sh`: KITE-lite shadow 정책 적용
+4. `bench_kite.py`: 혼합 트래픽 벤치마크 드라이버
+5. `metrics_nvml.py`: NVML 기반 전력/PCIe/Util 수집기
+6. `traces/pareto_mix.json`: 길이 혼합 트레이스 샘플
 
-결과 데이터는 `experiments/results/` (추후 생성 예정)에 저장하고, 노트북 분석은 별도 `analysis/` 디렉터리에 배치할 계획이다.
+결과 데이터는 `experiments/results/` (추후 생성 예정) 혹은 사용자 지정 경로에 저장하고, 노트북 분석은 별도 `analysis/` 디렉터리에 배치할 계획이다.

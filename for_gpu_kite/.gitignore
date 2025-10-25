@@ -33,6 +33,7 @@ checkpoints/
 *.tsv
 *.parquet
 *.jsonl
+*.ndjson
 
 # Coverage / test artifacts
 .coverage

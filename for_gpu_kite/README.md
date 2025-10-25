@@ -10,3 +10,21 @@
 - `notes/`: 실행 체크리스트와 논문 아웃라인
 
 아래 문서들부터 읽어 나가면 됩니다.
+
+## 빠른 시작
+
+1. 의존성 설치  
+   ```bash
+   pip install "vllm>=0.10.0" "lmcache>=0.3.0" httpx nvidia-ml-py3
+   ```
+2. 서버 실행  
+   - 기본: `experiments/scripts/run_vllm_baseline.sh`  
+   - LMCache: `experiments/scripts/run_vllm_lmcache.sh`  
+   - KITE-lite: `experiments/scripts/run_vllm_kite.sh`
+3. 부하 발생 및 수집  
+   ```bash
+   python experiments/bench_kite.py --model "<MODEL>" --outfile results/kite.ndjson
+   python experiments/metrics_nvml.py --outfile results/nvml_kite.csv
+   ```
+
+스크립트는 `MODEL`, `MAXLEN`, `SHADOW_TTL` 등 환경변수를 통해 세부 설정을 조정할 수 있다.
