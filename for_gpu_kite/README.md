@@ -15,16 +15,49 @@
 
 1. 의존성 설치  
    ```bash
+   python -m venv .venv
+   source .venv/bin/activate
    pip install "vllm>=0.10.0" "lmcache>=0.3.0" httpx nvidia-ml-py3
    ```
-2. 서버 실행  
-   - 기본: `experiments/scripts/run_vllm_baseline.sh`  
-   - LMCache: `experiments/scripts/run_vllm_lmcache.sh`  
-   - KITE-lite: `experiments/scripts/run_vllm_kite.sh`
-3. 부하 발생 및 수집  
+2. 경로 확인 및 사전 점검  
    ```bash
-   python experiments/bench_kite.py --model "<MODEL>" --outfile results/kite.ndjson
-   python experiments/metrics_nvml.py --outfile results/nvml_kite.csv
+   make which-paths
+   make doctor
+   ```
+3. 서버 실행  
+   ```bash
+   # baseline / lmcache / kite 중 하나
+   make kite MODEL="Qwen/Qwen2.5-7B-Instruct" MAXLEN=65536 SHADOW_TTL=0.75 LMCACHE_SIZE=24.0
+   ```
+4. 부하 발생 및 수집  
+   ```bash
+   make bench-kite OUTDIR=results
+   make nvml-kite OUTDIR=results
    ```
 
-스크립트는 `MODEL`, `MAXLEN`, `SHADOW_TTL` 등 환경변수를 통해 세부 설정을 조정할 수 있다.
+스크립트/Makefile은 `MODEL`, `MAXLEN`, `SHADOW_TTL`, `LMCACHE_SIZE`, `CONC`, `DUR` 등 환경변수를 통해 세부 설정을 조정할 수 있다.
+
+## 계측 & 분석 도구
+
+- `src/kite_runtime/kite_connector.py`: shadow hit / reuse-time / load latency를 `kite_kv_events.ndjson`, `kite_kv_summary.json`에 기록.
+- 환경변수:
+  ```bash
+  export KITE_METRICS_ENABLE=true
+  export KITE_METRICS_OUTDIR=$PWD/results
+  export SHADOW_TTL=0.75
+  ```
+- 주요 툴:
+  - `tools/run_ablation_ttl.sh`: TTL 값을 순회하며 서버→벤치→NVML 실행
+  - `tools/compute_rar_and_reuse_cdf.py`: RAR(실측)과 reuse-time CDF 기반 RAR(예측) 계산
+  - `tools/plot_ttl_vs_rar.py`: TTL–RAR 관계 그래프
+  - `tools/plot_cdf.py`, `tools/summarize_ndjson.py`: latency CDF 및 요약 표 생성
+
+## 문서 가이드
+
+- `report/research_plan.md`: 가설·지표 정의·분석 절차 정리
+- `report/action_plan.md`: 실행 체크리스트
+- `report/status_review.md`: 현재 상태 및 부족한 부분
+- `report/results_summary.md`: 실험 후 수치를 채워 넣는 템플릿
+- `report/대화.md`: 대화 기록 요약
+
+Makefile 기반 플로우를 사용하면 baseline → LMCache → KITE-lite 실행, TTL Ablation, RAR 분석까지 일괄 수행할 수 있다.

@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "created_utc": "",
+    "host": "",
+    "user": ""
+  },
+  "env": {
+    "python": "",
+    "vllm": "",
+    "lmcache": "",
+    "driver": "",
+    "cuda": ""
+  },
+  "hardware": {
+    "gpus": []
+  },
+  "runs": {
+    "baseline": {
+      "ndjson": "baseline.ndjson",
+      "nvml": "nvml_baseline.csv"
+    },
+    "lmcache": {
+      "ndjson": "lmcache.ndjson",
+      "nvml": "nvml_lmcache.csv"
+    },
+    "kite": {
+      "ndjson": "kite.ndjson",
+      "nvml": "nvml_kite.csv"
+    }
+  }
+}

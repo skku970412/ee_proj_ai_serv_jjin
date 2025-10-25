@@ -20,6 +20,12 @@ experiments/results/
 experiments/logs/
 experiments/tmp/
 
+# Generated metrics/artifacts
+kite_kv_events.ndjson
+kite_kv_summary.json
+rar_by_ttl.csv
+ttl_vs_rar.png
+
 # Dataset and trace caches
 experiments/traces/*.cache
 experiments/traces/generated/
@@ -42,3 +48,4 @@ htmlcov/
 # Misc
 *.bak
 *.swp
+tools/__pycache__/
