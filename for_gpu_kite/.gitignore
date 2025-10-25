@@ -1,0 +1,43 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+python*.log
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Experiment outputs
+experiments/results/
+experiments/logs/
+experiments/tmp/
+
+# Dataset and trace caches
+experiments/traces/*.cache
+experiments/traces/generated/
+
+# Checkpoints / model weights
+models/
+checkpoints/
+
+# Metric exports
+*.csv
+*.tsv
+*.parquet
+*.jsonl
+
+# Coverage / test artifacts
+.coverage
+htmlcov/
+
+# Misc
+*.bak
+*.swp
