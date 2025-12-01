@@ -1,0 +1,30 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Virtual env
+venv/
+
+# Tool/user settings
+.DS_Store
+.idea/
+.vscode/
+
+# Model / runtime artifacts
+.paddleocr/
+outputs/
+plate_num/
+finded_img/
+cropped_img/
+log_output/
+tmp_*.png
+
+# Ultralytics / YOLO settings
+.config/Ultralytics/
+
+# Secrets / creds
+storage_key/*.json
+.env
+
